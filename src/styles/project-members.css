@@ -1,0 +1,246 @@
+.project-members {
+  margin-bottom: 20px;
+}
+
+.project-members-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.project-members-count {
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #eaf3ff;
+  color: #175fce;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-members-form {
+  margin-bottom: 24px;
+}
+
+.project-members-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-members-form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.project-members-form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.project-members-form-row input:focus-visible {
+  outline: 2px solid #9ac5ff;
+  outline-offset: 1px;
+}
+
+.project-members-form-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.project-members-form .sub {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.project-members-list {
+  display: grid;
+  gap: 0;
+}
+
+.project-member {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-member-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6f0ff;
+  color: #175fce;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.project-member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-member-info strong {
+  color: var(--ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.project-member-info > span {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.project-member-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #526987;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-member-role svg {
+  color: #2875e7;
+}
+
+.project-member-remove {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffe0e4;
+  border-radius: 9px;
+  background: #fff4f5;
+  color: #c62842;
+  cursor: pointer;
+}
+
+.project-member-remove:hover:not(:disabled) {
+  background: #ffe4e8;
+}
+
+.project-member-remove:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.project-members-error,
+.project-members-success {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.project-members-error {
+  background: #fff1f2;
+  color: #b42338;
+}
+
+.project-members-success {
+  background: #edfcf4;
+  color: #087a4c;
+}
+
+.project-members-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(13, 36, 65, 0.6);
+}
+
+.project-members-confirm {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(13, 36, 65, 0.2);
+}
+
+.project-members-confirm h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.project-members-confirm p {
+  margin: 0 0 24px;
+  color: #627791;
+  line-height: 1.6;
+}
+
+.project-members-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.project-members-confirm-remove {
+  background: #dc3545;
+  color: #fff;
+}
+
+.project-members-confirm-remove:hover:not(:disabled) {
+  background: #b42332;
+}
+
+@media (max-width: 640px) {
+  .project-members-form-row {
+    flex-direction: column;
+  }
+
+  .project-members-form-row button {
+    width: 100%;
+  }
+
+  .project-member {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .project-member-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .project-member-role {
+    margin-left: 54px;
+  }
+
+  .project-member-remove {
+    margin-left: auto;
+  }
+
+  .project-members-confirm {
+    padding: 20px;
+  }
+
+  .project-members-confirm-actions .btn {
+    flex: 1;
+  }
+}

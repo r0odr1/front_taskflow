@@ -17,6 +17,8 @@ import { useAuth } from '../hooks/useAuth.js';
 import ProjectFormModal from '../components/projects/ProjectFormModal.jsx';
 import { Trash2 } from 'lucide-react';
 import DeleteProjectModal from '../components/projects/DeleteProjectModal.jsx';
+import ProjectMembers from '../components/members/ProjectMembers.jsx';
+import '../styles/project-members.css';
 
 import '../styles/projects.css';
 
@@ -236,6 +238,11 @@ function ProjectDetailPage() {
           </div>
         </div>
       </section>
+
+      <ProjectMembers
+        projectId={project.id}
+        canManage={Boolean(canEdit)}
+      />
 
       <div className="project-detail-stats">
         <div className="panel">
