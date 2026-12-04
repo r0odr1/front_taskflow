@@ -9,6 +9,8 @@ import {
   X,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth.js';
 
 const secondaryLinks = [
   { path: '/calendario', label: 'Calendario', icon: CalendarDays },
@@ -28,6 +30,7 @@ function MobileMenuSheet({
   onRequestClose,
   onLogout,
 }) {
+  const { user } = useAuth();
   const closeButtonRef = useRef(null);
   const dialogRef = useRef(null);
   const gestureRef = useRef(null);
@@ -234,6 +237,18 @@ function MobileMenuSheet({
               <span>{label}</span>
             </NavLink>
           ))}
+
+          {user?.rol === 'ADMIN' && (
+            <NavLink
+              to="/admin/usuarios"
+              className={({ isActive }) =>
+                `mobile-sheet-link ${isActive ? 'active' : ''}`
+              }
+            >
+              <ShieldCheck size={23} strokeWidth={1.8} />
+              <span>Administración</span>
+            </NavLink>
+          )}
 
           <button
             type="button"

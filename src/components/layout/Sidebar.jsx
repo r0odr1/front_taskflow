@@ -8,6 +8,7 @@ import {
   Settings,
   UserRound,
   Users,
+  ShieldCheck
 } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -42,7 +43,7 @@ function MenuLink({ path, label, icon: Icon }) {
 
 function Sidebar() {
 
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -69,6 +70,20 @@ function Sidebar() {
           <MenuLink key={item.path} {...item} />
         ))}
       </nav>
+
+      {user?.rol === 'ADMIN' && (
+        <>
+          <small>Administración</small>
+
+          <nav aria-label="Administración">
+            <MenuLink
+              path="/admin/usuarios"
+              label="Usuarios"
+              icon={ShieldCheck}
+            />
+          </nav>
+        </>
+      )}
 
       <small>Configuración</small>
 

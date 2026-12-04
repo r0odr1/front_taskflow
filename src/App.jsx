@@ -18,6 +18,8 @@ import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import TasksPage from './pages/TasksPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import TaskDetailPage from './pages/TaskDetailPage.jsx';
+import AdminRoute from './routes/AdminRoute.jsx';
+import AdminUsersPage from './pages/AdminUsersPage.jsx';
 
 const pages = [
   ['/calendario', 'Calendario', 'Consulta las fechas de tus actividades.'],
@@ -36,6 +38,7 @@ const routeTitles = {
   '/mensajes': 'Mensajes',
   '/perfil': 'Mi perfil',
   '/ajustes': 'Ajustes',
+  '/admin/usuarios': 'Administración de usuarios',
 };
 
 function DocumentTitle() {
@@ -65,6 +68,9 @@ function App() {
           
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
+              <Route element={<AdminRoute />}>
+                <Route path="/admin/usuarios" element={<AdminUsersPage />} />
+              </Route>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/proyectos" element={<ProjectsPage />} />
               <Route path="/proyectos/:id" element={<ProjectDetailPage />} />

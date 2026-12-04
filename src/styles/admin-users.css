@@ -1,0 +1,261 @@
+.admin-users-page {
+  display: grid;
+  gap: 22px;
+}
+
+.admin-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-stat {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.admin-stat svg {
+  color: #2875e7;
+}
+
+.admin-stat span {
+  color: #65758d;
+  font-size: 13px;
+}
+
+.admin-stat strong {
+  color: #182a45;
+  font-size: 28px;
+}
+
+.admin-users-panel {
+  min-width: 0;
+}
+
+.admin-users-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-users-heading h2 {
+  margin: 0;
+  color: #182a45;
+  font-size: 18px;
+}
+
+.admin-users-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+  padding: 0 13px;
+  border: 1px solid #e3eaf5;
+  border-radius: 9px;
+  color: #76859c;
+}
+
+.admin-users-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #182a45;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e3eaf5;
+  font-size: 13px;
+}
+
+.admin-users-table th {
+  color: #65758d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-users-table td {
+  color: #182a45;
+}
+
+.admin-users-table td strong {
+  font-weight: 600;
+}
+
+.admin-role {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-role-admin {
+  background: #e6f0ff;
+  color: #2875e7;
+}
+
+.admin-role-user {
+  background: #eef2f7;
+  color: #65758d;
+}
+
+.admin-self-label {
+  margin-left: 8px;
+  color: #2875e7;
+  font-size: 11px;
+}
+
+.admin-role-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2875e7;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-role-button:hover {
+  text-decoration: underline;
+}
+
+.admin-role-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-protected {
+  color: #76859c;
+  font-size: 12px;
+}
+
+.admin-notice {
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.admin-notice-error {
+  background: #fff0f1;
+  color: #b42332;
+}
+
+.admin-notice-success {
+  background: #e5f7ec;
+  color: #267653;
+}
+
+/* Confirmación administrativa */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 30, 55, 0.55);
+}
+
+.admin-confirm-modal {
+  width: min(100%, 450px);
+  padding: 28px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+}
+
+.admin-confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #e6f0ff;
+  color: #2875e7;
+}
+
+.admin-confirm-modal h2 {
+  margin: 0 0 14px;
+  color: #182a45;
+  font-size: 21px;
+}
+
+.admin-confirm-modal p {
+  color: #65758d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.admin-confirm-warning {
+  margin-bottom: 24px;
+}
+
+.admin-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-cancel-btn {
+  padding: 11px 16px;
+  border: 1px solid #e3eaf5;
+  border-radius: 9px;
+  background: #fff;
+  color: #182a45;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-users-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-users-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-users-table {
+    min-width: 650px;
+  }
+
+  .admin-confirm-modal {
+    padding: 22px;
+  }
+}
