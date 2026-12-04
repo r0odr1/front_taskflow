@@ -1,4 +1,5 @@
-import { CalendarDays, FolderKanban, Pencil, Trash2, UserRound } from 'lucide-react';
+import { CalendarDays, FolderKanban, Pencil, Trash2, UserRound, Eye } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 /**
  * Tarjeta de tarea dentro del tablero Kanban.
@@ -129,6 +130,17 @@ function TaskCard({ task, onEdit, onDelete, onStatusChange, updating = false, })
           <CalendarDays size={15} />
           <span>{formatDate(task.fecha_limite)}</span>
         </div>
+      </div>
+
+      <div className="task-card-footer">
+        <Link
+          to={`/tareas/${task.id}`}
+          className="task-detail-link"
+          aria-label={`Ver detalle de ${task.titulo}`}
+        >
+          <Eye size={15} />
+          Ver detalle
+        </Link>
       </div>
     </article>
   );

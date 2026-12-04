@@ -453,3 +453,34 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Acceso al detalle de cada tarea. */
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.task-card-footer .task-detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.task-card-footer .task-detail-link:hover {
+  text-decoration: underline;
+}
+
+.task-card-footer .task-detail-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 3px;
+}

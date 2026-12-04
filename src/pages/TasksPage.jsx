@@ -3,12 +3,9 @@ import { Link } from 'react-router-dom';
 import { ClipboardList, Plus, RefreshCw, Search } from 'lucide-react';
 
 import TaskCard from '../components/tasks/TaskCard.jsx';
-import { getTasks, updateTask } from '../services/taskService.js';
+import { getTasks, updateTaskStatus } from '../services/taskService.js';
 import { getProjects } from '../services/projectService.js';
-import {
-  initialTasksState,
-  tasksReducer,
-} from '../reducers/tasksReducer.js';
+import { initialTasksState, tasksReducer } from '../reducers/tasksReducer.js';
 import { useAuth } from '../hooks/useAuth.js';
 import TaskFormModal from '../components/tasks/TaskFormModal.jsx';
 import DeleteTaskModal from '../components/tasks/DeleteTaskModal.jsx';
@@ -140,8 +137,8 @@ function TasksPage() {
   };
 
   /**
-   * Cambia el estado de una tarea sin abrir el formulario.
-   * Conserva el resto de sus datos originales.
+   * Cambia exclusivamente el estado de la tarea.
+   * El backend comprueba los permisos del usuario.
    */
   const handleStatusChange = async (task, newStatus) => {
     if (task.estado === newStatus || updatingTaskId !== null) {
@@ -160,7 +157,9 @@ function TasksPage() {
         Number(project.id) === Number(task.proyecto_id)
     );
 
-    if (!isOwner || !allowedStatuses.includes(newStatus)) {
+    const isAssignee = task.asignado_id != null && Number(task.asignado_id) === Number(user?.id);
+
+    if ((!isOwner && !isAssignee) || !allowedStatuses.includes(newStatus)) {
       return;
     }
 
@@ -168,18 +167,9 @@ function TasksPage() {
     setStatusError('');
 
     try {
-      await updateTask(task.id, {
-        titulo: task.titulo,
-        descripcion: task.descripcion ?? null,
-        estado: newStatus,
-        prioridad: task.prioridad,
-        fecha_limite: task.fecha_limite
-          ? String(task.fecha_limite).slice(0, 10)
-          : null,
-        asignado_id: task.asignado_id ?? null,
-      });
+      await updateTaskStatus(task.id, newStatus);
 
-      // Recargamos los datos reales desde PostgreSQL.
+      // Actualiza el tablero con los valores del backend.
       handleRefresh();
     } catch (err) {
       setStatusError(err.response?.data?.message || 'No fue posible actualizar el estado de la tarea.');
@@ -361,6 +351,10 @@ function TasksPage() {
                             ownedProjects.some(
                               (project) =>
                                 Number(project.id) === Number(task.proyecto_id)
+                            ) ||
+                            (
+                              task.asignado_id != null &&
+                              Number(task.asignado_id) === Number(user?.id)
                             )
                               ? handleStatusChange
                               : undefined

@@ -17,6 +17,7 @@ import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import TasksPage from './pages/TasksPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import TaskDetailPage from './pages/TaskDetailPage.jsx';
 
 const pages = [
   ['/calendario', 'Calendario', 'Consulta las fechas de tus actividades.'],
@@ -43,7 +44,9 @@ function DocumentTitle() {
   useEffect(() => {
     const pageTitle = /^\/proyectos\/\d+$/.test(pathname)
       ? 'Detalle de proyecto'
-      : routeTitles[pathname];
+      : /^\/tareas\/\d+$/.test(pathname)
+        ? 'Detalle de tarea'
+        : routeTitles[pathname];
     document.title = pageTitle
       ? `TaskFlow | ${pageTitle}`
       : 'TaskFlow';
@@ -66,6 +69,7 @@ function App() {
               <Route path="/proyectos" element={<ProjectsPage />} />
               <Route path="/proyectos/:id" element={<ProjectDetailPage />} />
               <Route path="/tareas" element={<TasksPage />} />
+              <Route path="/tareas/:id" element={<TaskDetailPage />} />
               <Route path="/perfil" element={<ProfilePage />} />
 
               {pages.map(([path, title, description]) => (

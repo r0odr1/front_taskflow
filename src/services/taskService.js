@@ -72,3 +72,22 @@ export async function deleteTask(taskId) {
 
   return response.data.data;
 }
+
+/**
+ * Consulta una tarea accesible por su identificador.
+ */
+export async function getTaskById(taskId, signal) {
+  const response = await api.get(`/api/tareas/${taskId}`, { signal });
+
+  return response.data.data;
+}
+
+/**
+ * Cambia el estado de una tarea.
+ * Disponible para el propietario o responsable asignado.
+ */
+export async function updateTaskStatus(taskId, estado) {
+  const response = await api.patch(`/api/tareas/${taskId}/estado`, { estado });
+
+  return response.data.data;
+}
