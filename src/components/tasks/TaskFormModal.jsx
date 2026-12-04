@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { getProjectMembers } from '../../services/memberService.js';
 
 import {
   createTask,
@@ -13,6 +14,7 @@ const initialForm = {
   estado: 'PENDIENTE',
   prioridad: 'MEDIA',
   fecha_limite: '',
+  asignado_id: '',
 };
 
 function toDateInput(value) {
@@ -42,6 +44,7 @@ function TaskFormModal({
           estado: task.estado ?? 'PENDIENTE',
           prioridad: task.prioridad ?? 'MEDIA',
           fecha_limite: toDateInput(task.fecha_limite),
+          asignado_id: task.asignado_id == null ? '' : String(task.asignado_id),
         }
       : {
           ...initialForm,
@@ -53,6 +56,9 @@ function TaskFormModal({
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [members, setMembers] = useState([]);
+  const [loadingMembers, setLoadingMembers] = useState(false);
+  const [membersError, setMembersError] = useState('');
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -68,12 +74,53 @@ function TaskFormModal({
     };
   }, [onClose, saving]);
 
+  useEffect(() => {
+    const projectId = Number(form.proyecto_id);
+
+    if (!Number.isSafeInteger(projectId) || projectId <= 0) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function loadMembers() {
+      setLoadingMembers(true);
+      setMembers([]);
+      setMembersError('');
+
+      try {
+        const data = await getProjectMembers(projectId, controller.signal);
+
+        if (!controller.signal.aborted) {
+          setMembers(data);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setMembersError(err.response?.data?.message || 'No fue posible consultar los responsables.');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingMembers(false);
+        }
+      }
+    }
+
+    loadMembers();
+
+    return () => controller.abort();
+  }, [form.proyecto_id]);
+
   const handleChange = (event) => {
     const { name, value } = event.target;
 
     setForm((previous) => ({
       ...previous,
       [name]: value,
+
+      // Si cambia el proyecto, se limpia el responsable.
+      ...(name === 'proyecto_id'
+        ? { asignado_id: '' }
+        : {}),
     }));
   };
 
@@ -102,6 +149,27 @@ function TaskFormModal({
       return;
     }
 
+    if (loadingMembers) {
+      setError('Espera mientras se cargan los responsables.');
+      return;
+    }
+
+    if (membersError) {
+      setError('No se pudieron cargar los responsables. Intenta nuevamente.');
+      return;
+    }
+
+    const assignedId = form.asignado_id ? Number(form.asignado_id) : null;
+
+    if (assignedId !== null) {
+      const validMember = !membersError && Number.isSafeInteger(assignedId) && members.some((member) => Number(member.id) === assignedId);
+
+      if (!validMember) {
+        setError('Selecciona un responsable válido del proyecto.');
+        return;
+      }
+    }
+
     // Datos obligatorios tanto para POST como para PUT.
     const taskData = {
       titulo,
@@ -110,10 +178,8 @@ function TaskFormModal({
       prioridad: form.prioridad,
       fecha_limite: form.fecha_limite || null,
 
-      // Evita perder el responsable al editar.
-      asignado_id: isEditing
-        ? task.asignado_id ?? null
-        : null,
+      // Asigna o actualiza el responsable seleccionado.
+      asignado_id: assignedId,
     };
 
     // El backend no permite cambiar de proyecto en PUT.
@@ -199,6 +265,48 @@ function TaskFormModal({
                 </option>
               ))}
             </select>
+          </div>
+
+          <div className="project-form-field">
+            <label htmlFor="task-assignee">
+              Responsable
+            </label>
+
+            <select
+              id="task-assignee"
+              name="asignado_id"
+              value={form.asignado_id}
+              onChange={handleChange}
+              disabled={
+                saving || loadingMembers || Boolean(membersError) || !form.proyecto_id
+              }
+            >
+              <option value="">Sin asignar</option>
+
+              {members.map((member) => (
+                <option
+                  key={member.id}
+                  value={String(member.id)}
+                >
+                  {member.nombre}
+                  {member.rol_proyecto === 'PROPIETARIO'
+                    ? ' (Propietario)'
+                    : ''}
+                </option>
+              ))}
+            </select>
+
+            {loadingMembers && (
+              <p className="sub" role="status">
+                Cargando responsables...
+              </p>
+            )}
+
+            {membersError && (
+              <p className="project-form-error" role="alert">
+                {membersError}
+              </p>
+            )}
           </div>
 
           <div className="project-form-field">
