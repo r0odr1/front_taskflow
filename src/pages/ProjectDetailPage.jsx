@@ -123,10 +123,11 @@ function ProjectDetailPage() {
   };
 
   // El backend también verifica la propiedad del proyecto.
-  const canEdit =
-    project &&
-    (project.es_propietario === true ||
-      Number(project.propietario_id) === Number(user?.id));
+  const canEdit = Boolean(project) && (
+    user?.rol === 'ADMIN' ||
+    project.es_propietario === true ||
+    Number(project.propietario_id) === Number(user?.id)
+  );
 
   if (invalidId || error) {
     return (
