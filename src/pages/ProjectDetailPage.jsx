@@ -8,6 +8,7 @@ import {
   Clock3,
   FolderKanban,
   UserRound,
+  ArrowLeftRight
 } from 'lucide-react';
 
 import { getProjectById } from '../services/projectService.js';
@@ -19,6 +20,7 @@ import { Trash2 } from 'lucide-react';
 import DeleteProjectModal from '../components/projects/DeleteProjectModal.jsx';
 import ProjectMembers from '../components/members/ProjectMembers.jsx';
 import '../styles/project-members.css';
+import TransferProjectModal from '../components/projects/TransferProjectModal.jsx';
 
 import '../styles/projects.css';
 
@@ -68,6 +70,9 @@ function ProjectDetailPage() {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
+  const [showTransferModal, setShowTransferModal] = useState(false);
+  const [transferMessage, setTransferMessage] = useState('');
+
   useEffect(() => {
     if (invalidId) return;
 
@@ -114,6 +119,15 @@ function ProjectDetailPage() {
 
   const handleProjectUpdated = () => {
     setShowEditModal(false);
+    setRefreshKey((previous) => previous + 1);
+  };
+
+  const handleProjectTransferred = () => {
+    setShowTransferModal(false);
+
+    setTransferMessage('La propiedad del proyecto se transfirió correctamente.');
+
+    // Vuelve a consultar propietario, miembros y tareas.
     setRefreshKey((previous) => previous + 1);
   };
 
@@ -190,6 +204,20 @@ function ProjectDetailPage() {
             </button>
           )}
 
+          {user?.rol === 'ADMIN' && (
+            <button
+              type="button"
+              className="btn secondary project-transfer-button"
+              onClick={() => {
+                setTransferMessage('');
+                setShowTransferModal(true);
+              }}
+            >
+              <ArrowLeftRight size={17} />
+              Cambiar propietario
+            </button>
+          )}
+
           {canEdit && (
             <button
               type="button"
@@ -202,6 +230,15 @@ function ProjectDetailPage() {
           )}
         </div>
       </div>
+
+      {transferMessage && (
+        <p
+          className="transfer-project-success"
+          role="status"
+        >
+          {transferMessage}
+        </p>
+      )}
 
       <section className="panel project-detail-overview">
         <div className="project-detail-heading">
@@ -241,6 +278,7 @@ function ProjectDetailPage() {
       </section>
 
       <ProjectMembers
+        key={`${project.id}-${refreshKey}`}
         projectId={project.id}
         canManage={Boolean(canEdit)}
       />
@@ -343,6 +381,14 @@ function ProjectDetailPage() {
           project={project}
           onClose={() => setShowDeleteModal(false)}
           onDeleted={handleProjectDeleted}
+        />
+      )}
+
+      {showTransferModal && (
+        <TransferProjectModal
+          project={project}
+          onClose={() => setShowTransferModal(false)}
+          onTransferred={handleProjectTransferred}
         />
       )}
     </>

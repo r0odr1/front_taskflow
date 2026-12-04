@@ -633,3 +633,99 @@
     flex-direction: row;
   }
 }
+
+/* Transferencia administrativa de proyectos. */
+
+.project-transfer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.transfer-project-modal {
+  max-width: 520px;
+}
+
+.transfer-project-current {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.transfer-project-current span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.transfer-project-current strong {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.transfer-project-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #fff5dd;
+  color: #8a5a00;
+}
+
+.transfer-project-warning svg {
+  flex-shrink: 0;
+}
+
+.transfer-project-warning p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.transfer-project-note {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.transfer-project-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.transfer-project-success {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #e5f7ec;
+  color: #267653;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .project-detail-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-transfer-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .transfer-project-confirm {
+    width: 100%;
+  }
+}
