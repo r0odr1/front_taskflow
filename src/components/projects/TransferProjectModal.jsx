@@ -67,9 +67,20 @@ function TransferProjectModal({
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (saving || !selectedUser) return;
+    if (saving) return;
 
     setError('');
+
+    if (loading) {
+      setError('La lista de usuarios todavía está cargando.');
+      return;
+    }
+
+    if (!newOwnerId || !selectedUser) {
+      setError('Debes seleccionar un usuario para transferir el proyecto.');
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -139,7 +150,8 @@ function TransferProjectModal({
                 setError('');
               }}
               disabled={loading || saving}
-              required
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'transfer-owner-error' : undefined}
             >
               <option value="">
                 {loading
@@ -153,6 +165,16 @@ function TransferProjectModal({
                 </option>
               ))}
             </select>
+
+            {error && (
+              <p
+                id="transfer-owner-error"
+                className="project-form-error"
+                role="alert"
+              >
+                {error}
+              </p>
+            )}
           </div>
 
           {!loading && availableUsers.length === 0 && (
@@ -181,12 +203,6 @@ function TransferProjectModal({
             asignaciones y comentarios.
           </p>
 
-          {error && (
-            <p className="project-form-error" role="alert">
-              {error}
-            </p>
-          )}
-
           <div className="project-modal-actions">
             <button
               type="button"
@@ -200,7 +216,7 @@ function TransferProjectModal({
             <button
               type="submit"
               className="btn transfer-project-confirm"
-              disabled={loading || saving || !selectedUser}
+              disabled={loading || saving }
             >
               <ArrowLeftRight size={17} />
 

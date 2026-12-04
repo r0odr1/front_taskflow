@@ -729,3 +729,27 @@
     width: 100%;
   }
 }
+
+/* Orden de acciones del proyecto en móviles. */
+@media (max-width: 700px) {
+  .project-detail-actions > .tag {
+    order: 0;
+    grid-column: 1 / -1;
+  }
+
+  .project-detail-actions > .project-edit-button {
+    order: 1;
+    grid-column: 1;
+  }
+
+  .project-detail-actions > .project-delete-button {
+    order: 2;
+    grid-column: 2;
+  }
+
+  .project-detail-actions > .project-transfer-button {
+    order: 3;
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
